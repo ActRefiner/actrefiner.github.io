@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ActRefiner — Precise Action Following in World Models</title>
+<meta name="description" content="ActRefiner spatially grounds action conditioning in frozen world models. Explore qualitative comparisons, ActBench, and results across nine world models.">
+<meta name="theme-color" content="#ffffff"><meta property="og:title" content="ActRefiner — Precise Action Following in World Models"><meta property="og:description" content="Spatially grounded action conditioning for precise action following in world models."><meta property="og:type" content="website">
+<meta property="og:url" content="https://markusju233.github.io/ActRefiner"><meta property="og:image" content="https://markusju233.github.io/ActRefiner/assets/cases/outcome_correction/openvla_cosmos25_case_a.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=20261202f"><script src="app.js?v=20261202f" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="nav-wrap"><a class="brand" href="#" aria-label="ActRefiner home">ActRefiner<span class="brand-dot">.</span></a><nav aria-label="Main navigation"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#comparisons">Demos</a><a href="#actbench">ActBench</a><a href="#results">Results</a></nav><a class="nav-paper" href="#paper" title="arXiv coming soon">arXiv</a></div></header>
+
+<main id="main">
+<section class="hero wrap" id="overview"><div class="hero-copy"><h1><span class="project-name">ActRefiner:</span> Spatially Grounded Action Conditioning for Precise Action Following in World Models</h1><div class="authors" aria-label="Authors">
+  <p class="author-row"><span class="author-name">Changhao Ju<sup>1,*</sup></span><span class="author-name">Donghai Hong<sup>2,*</sup></span><span class="author-name">Yangbo Bian<sup>2,*</sup></span></p>
+  <p class="author-row"><span class="author-name">Yaodong Yang<sup>2</sup></span><span class="author-name">Juntao Dai<sup>2,3</sup></span><span class="author-name">Jiaming Ji<sup>2,3</sup></span><span class="author-name">Boyuan Chen<sup>2,3,†</sup></span></p>
+</div>
+<div class="affiliations" aria-label="Affiliations"><p><sup>1</sup>Beihang University</p><p><sup>2</sup>Institute for Artificial Intelligence, Peking University</p><p><sup>3</sup>Physis AI</p></div>
+<p class="author-notes"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Corresponding author: <a href="mailto:boyuan@physis-ai.com">boyuan@physis-ai.com</a></span></p><div class="hero-actions" aria-label="Research resources"><a class="button primary" id="code-link" href="https://github.com/MarkusJu233/ActRefiner" target="_blank" rel="noopener" title="View ActRefiner on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg><span>Code</span></a><a class="button secondary" id="arxiv-link" href="#paper" title="arXiv coming soon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>arXiv</span></a><a class="button secondary" id="model-data-link" href="#model-data"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Model &amp; Data</span></a><a class="button secondary" href="#bibtex"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H7a2 2 0 0 0-2 2v4c0 2-2 3-3 3 1 0 3 1 3 3v4a2 2 0 0 0 2 2h2m6-18h2a2 2 0 0 1 2 2v4c0 2 2 3 3 3-1 0-3 1-3 3v4a2 2 0 0 1-2 2h-2"/></svg><span>BibTeX</span></a></div></div><figure class="overview-figure"><button class="figure-button zoomable" data-image="assets/method.png" data-alt="Figure 2: ActRefiner training and inference architecture with spatial AdaLN and spatial action CFG." aria-label="Enlarge Figure 2: ActRefiner overview"><img src="assets/method.png" width="2200" height="1100" fetchpriority="high" alt="ActRefiner overview. Training predicts a spatial action-support map from noisy latents. At inference, the map refines action conditioning through spatial AdaLN or spatial action CFG."><span class="enlarge"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Full size</span></span></button><figcaption><strong>Figure 2. Overview of ActRefiner.</strong> A lightweight spatial support map refines action conditioning through AdaLN or action CFG, with the world-model backbone frozen.</figcaption></figure></section>
+<section class="abstract-section wrap section" id="abstract"><h2>Abstract</h2><div class="abstract-copy"><p>World models learn real-world causal dynamics from action-conditioned videos, offering a path toward more advanced intelligence. As world models are increasingly applied to data generation, motion planning, and policy evaluation in robotics, greater demands are placed on their ability to faithfully model action-conditioned visual outcomes. However, existing methods largely prioritize visual quality over modeling the causal consequences of input actions. As a result, these models may generate visually plausible futures that do not faithfully follow the given actions.</p><p>To address this limitation, we propose ActRefiner, an efficient plug-and-play module that enables predicted futures to follow the given actions more faithfully. ActRefiner spatially reweights the model’s existing action-conditioning signals, concentrating them in action-relevant regions. Implemented as a Transformer with at most 200M parameters, ActRefiner requires only a single training run and can then be deployed across diverse world models.</p><p>Meanwhile, we introduce ActBench, the first trajectory-based benchmark for precise action following in action-conditioned world models. By comparing generated and simulator keypoint trajectories, ActBench directly evaluates action-following fidelity and sensitivity to action perturbations without relying on black-box VLM judges. Across nine world models, ActBench reveals that existing models struggle to faithfully respond to subtle action changes, with average errors of 69.8% in direction and 108.8% in magnitude. Across 9 world models, the same ActRefiner improves the aggregate action-following score by 21.0% while preserving video quality in every setting. This improved action fidelity further translates into downstream utility, increasing the F1 score of VLA outcome prediction by 9.8% over the corresponding unrefined world models. Notably, ActRefiner also mitigates optimistic bias in world-model-based policy evaluation, reducing false-success predictions by 28.7% on average.</p></div></section>
+<section class="wrap section" id="method">
+  <div class="section-top"><h2>Spatially Grounded Action Conditioning</h2><p>One lightweight module. Two native action interfaces.</p></div>
+  <div class="method-flow">
+    <article><span class="step-label">Locate</span><h3>Find the relevant region</h3><p>Predict token-level spatial support directly from the current noisy latent.</p></article>
+    <article><span class="step-label">Focus</span><h3>Build a spatial weight</h3><p>Concentrate conditioning around the manipulator and its interaction region.</p></article>
+    <article><span class="step-label">Refine</span><h3>Guide the action signal</h3><p>Apply the weights at each denoising step, keeping the backbone frozen.</p></article>
+  </div>
+  <div class="interface-grid">
+    <article><h3>Spatial AdaLN</h3><p>Scale the action-derived AdaLN contribution at each spatial token while preserving the timestep contribution.</p></article>
+    <article><h3>Spatial Action CFG</h3><p>Weight the action-only denoising direction to adapt conditioning strength across the spatial field.</p></article>
+  </div>
+</section>
+<section class="comparison-section" id="comparisons">
+  <div class="wrap section">
+    <div class="section-top"><h2>More Faithful Futures</h2><p>Following actions. Preserving objects. Predicting outcomes.</p></div>
+    <div class="gallery-intro"><h3>Real-world manipulation</h3><p>Cosmos 3 &amp; BWM on WorldOracle</p></div>
+    <div class="tabs world-tabs" role="tablist" aria-label="Real-world task">
+      <button role="tab" id="world-towel" aria-selected="true" aria-controls="world-panel" data-world="towel">Towel</button>
+      <button role="tab" id="world-fruit" aria-selected="false" tabindex="-1" aria-controls="world-panel" data-world="fruit">Fruit</button>
+      <button role="tab" id="world-pouring" aria-selected="false" tabindex="-1" aria-controls="world-panel" data-world="pouring">Pouring</button>
+      <button role="tab" id="world-drawer" aria-selected="false" tabindex="-1" aria-controls="world-panel" data-world="drawer">Drawer</button>
+    </div>
+    <div id="world-panel" role="tabpanel" aria-labelledby="world-towel" tabindex="0">
+      <div class="case-toolbar"><h4 id="world-title">Keeping the towel in view</h4><span class="case-meta" id="world-meta">Cosmos 3 · Episode 003</span></div>
+      <figure>
+        <button class="figure-button" id="world-zoom" aria-label="Enlarge real-world comparison"><img id="world-image" src="assets/cases/worldoracle/cosmos3_towel_ep003.png" width="1800" height="842" alt="Towel manipulation: reference, Cosmos 3 baseline and ActRefiner in three successive frames." loading="lazy"><span class="enlarge"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Full size</span></span></button>
+        <figcaption id="world-caption">ActRefiner preserves a recognizable towel through the motion, where the baseline collapses it into a small patch.</figcaption>
+      </figure>
+    </div>
+    <div class="policy-gallery">
+      <div class="gallery-intro"><h3>Policy outcome prediction</h3><p>OpenVLA &amp; SpatialVLA rollouts</p></div>
+      <div class="tabs case-tabs" role="tablist" aria-label="Comparison category">
+        <button role="tab" id="tab-outcome" aria-selected="true" aria-controls="case-panel" data-case="outcome_correction">Outcome correction</button>
+        <button role="tab" id="tab-artifact" aria-selected="false" tabindex="-1" aria-controls="case-panel" data-case="artifact_suppression">Artifact suppression</button>
+        <button role="tab" id="tab-bias" aria-selected="false" tabindex="-1" aria-controls="case-panel" data-case="optimistic_bias">Optimistic bias</button>
+      </div>
+      <div id="case-panel" role="tabpanel" aria-labelledby="tab-outcome" tabindex="0">
+        <div class="case-toolbar"><h4 id="case-title">Restoring the correct action outcome</h4><label class="select-label"><span class="sr-only">Example</span><select id="case-select" aria-label="Choose qualitative example"><option value="0">OpenVLA · Cosmos 2.5 · A</option><option value="1">OpenVLA · Cosmos 2.5 · B</option><option value="2">SpatialVLA · Cosmos 2.5 · C</option></select></label></div>
+        <figure><button class="figure-button" id="case-zoom" aria-label="Enlarge policy outcome comparison"><img id="case-image" src="assets/cases/outcome_correction/openvla_cosmos25_case_a.png" width="1200" height="801" alt="Simulator success, baseline failure and ActRefiner success in an eggplant transfer task." loading="lazy"><span class="enlarge"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Full size</span></span></button><figcaption id="case-caption">The simulator succeeds, but the baseline predicts failure. ActRefiner restores an action-consistent successful outcome.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bench-section" id="actbench">
+  <div class="wrap section">
+    <div class="section-top"><h2>ActBench</h2><p>A trajectory-based benchmark for precise action following.</p></div>
+    <figure class="benchmark-figure">
+      <button class="figure-button zoomable" data-image="assets/actbench-figure3.png" data-alt="Figure 3. ActBench construction and trajectory-based evaluation." aria-label="Enlarge Figure 3: ActBench overview">
+        <img src="assets/actbench-figure3.png" width="2600" height="908" loading="lazy" alt="ActBench overview: constructing perturbed and diverse actions across three robot embodiments, then comparing model and simulator trajectories for perturbation sensitivity, trajectory fidelity and endpoint fidelity.">
+        <span class="enlarge"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Full size</span></span>
+      </button>
+      <figcaption><strong>Figure 3.</strong> ActBench construction and evaluation.</figcaption>
+    </figure>
+    <div class="bench-facts" aria-label="ActBench overview"><div><strong>10,164</strong><span>benchmark cases</span></div><div><strong>3</strong><span>robot embodiments</span></div><div><strong>2</strong><span>evaluation settings</span></div><div><strong>6</strong><span>motion metrics</span></div></div>
+    <div class="bench-viewer">
+      <div class="bench-toolbar">
+        <div class="tabs robot-tabs" role="tablist" aria-label="Robot embodiment"><button role="tab" aria-selected="true" id="robot-widowx" aria-controls="robot-panel" data-robot="widowx">WidowX</button><button role="tab" aria-selected="false" tabindex="-1" id="robot-agibot" aria-controls="robot-panel" data-robot="agibot">AgiBot</button><button role="tab" aria-selected="false" tabindex="-1" id="robot-gr1" aria-controls="robot-panel" data-robot="gr1">GR1</button></div>
+      </div>
+      <div id="robot-panel" role="tabpanel" aria-labelledby="robot-widowx" tabindex="0">
+        <div class="reel-layout">
+          <div class="reel-screen"><video id="robot-video" src="assets/reels/widowx-reel.mp4" poster="assets/reels/widowx-poster.jpg" controls controlslist="nodownload" muted playsinline preload="none" aria-label="WidowX ActBench simulator montage"></video><div class="video-caption"><span id="robot-caption">WidowX · Diverse action 1</span><span>Simulator</span></div><p class="media-error" id="video-error" hidden>Video unavailable. Please try again later.</p></div>
+          <div class="reel-playlist"><div class="playlist-heading"><h3>Explore the motions</h3></div><div id="reel-chapters" class="reel-chapters" role="group" aria-label="Video clips">
+            <button class="chapter" data-chapter="0" aria-current="true"><span class="chapter-number">01</span><span>Diverse action 1</span><span class="chapter-play"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z"/></svg></span></button>
+            <button class="chapter" data-chapter="1"><span class="chapter-number">02</span><span>Diverse action 2</span><span class="chapter-play"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z"/></svg></span></button>
+            <button class="chapter" data-chapter="2"><span class="chapter-number">03</span><span>Diverse action 3</span><span class="chapter-play"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z"/></svg></span></button>
+            <button class="chapter" data-chapter="3"><span class="chapter-number">04</span><span>Diverse action 4</span><span class="chapter-play"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z"/></svg></span></button>
+            <button class="chapter" data-chapter="4"><span class="chapter-number">05</span><span>X-axis · negative</span><span class="chapter-play"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z"/></svg></span></button>
+            <button class="chapter" data-chapter="5"><span class="chapter-number">06</span><span>X-axis · positive</span><span class="chapter-play"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z"/></svg></span></button>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap section" id="results">
+  <div class="section-top"><h2>Results Across World Models</h2><p>Action-following improvements over each world model’s baseline.</p></div>
+  <p class="scroll-hint">Scroll to explore all metrics</p>
+  <div class="table-scroll main-results-scroll" role="region" aria-label="Action-following results; scroll horizontally to see all metrics" tabindex="0">
+    <table class="main-results-table">
+      <caption>Relative improvement (%) with ActRefiner.</caption>
+      <thead>
+        <tr><th scope="col" rowspan="2">World model</th><th scope="colgroup" colspan="2">Perturbation sensitivity</th><th scope="colgroup" colspan="2">Trajectory fidelity</th><th scope="colgroup" colspan="2">Endpoint fidelity</th></tr>
+        <tr><th scope="col">Direction gain ↑</th><th scope="col">Error reduction ↑</th><th scope="col">Direction gain ↑</th><th scope="col">Error reduction ↑</th><th scope="col">Direction gain ↑</th><th scope="col">Error reduction ↑</th></tr>
+      </thead>
+      <tbody><tr class="embodiment-row"><th scope="rowgroup" colspan="7"><span class="embodiment-label">WidowX</span></th></tr>
+        <tr><th scope="row">Cosmos 2.5</th><td>2.020</td><td>0.831</td><td>0.000</td><td>25.165</td><td>0.642</td><td>13.083</td></tr>
+        <tr><th scope="row">Cosmos 3</th><td>5.816</td><td>2.065</td><td>0.073</td><td>0.000</td><td>0.005</td><td>0.000</td></tr>
+        <tr><th scope="row">IRASim</th><td>12.028</td><td>16.503</td><td>101.138</td><td>0.077</td><td>33.111</td><td>0.045</td></tr>
+        <tr><th scope="row">WorldGym</th><td>6.334</td><td>8.429</td><td>0.397</td><td>1.108</td><td>0.025</td><td>0.000</td></tr>
+        <tr><th scope="row">ORV</th><td>106.122</td><td>60.029</td><td>43.846</td><td>0.025</td><td>135.387</td><td>0.101</td></tr>
+      </tbody>
+      <tbody><tr class="embodiment-row"><th scope="rowgroup" colspan="7"><span class="embodiment-label">AgiBot</span></th></tr>
+        <tr><th scope="row">DreamDojo</th><td>9.858</td><td>63.033</td><td>0.000</td><td>15.204</td><td>3.389</td><td>23.454</td></tr>
+        <tr><th scope="row">OSCAR</th><td>82.000</td><td>85.000</td><td>16.100</td><td>94.000</td><td>3.000</td><td>5.900</td></tr>
+        <tr><th scope="row">EnerVerse</th><td>19.300</td><td>13.141</td><td>7.500</td><td>15.000</td><td>5.600</td><td>61.800</td></tr>
+        <tr><th scope="row">GE-Sim</th><td>81.766</td><td>0.000</td><td>1.172</td><td>2.900</td><td>0.000</td><td>2.033</td></tr>
+      </tbody>
+      <tbody><tr class="embodiment-row"><th scope="rowgroup" colspan="7"><span class="embodiment-label">GR1</span></th></tr>
+        <tr><th scope="row">DreamDojo 2B</th><td>20.974</td><td>1.703</td><td>0.000</td><td>83.622</td><td>0.861</td><td>0.000</td></tr>
+        <tr><th scope="row">DreamDojo 14B</th><td>0.000</td><td>89.000</td><td>0.400</td><td>0.000</td><td>0.800</td><td>0.000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="resources-section" id="resources"><div class="wrap section">
+  <div class="section-top"><h2>Explore ActRefiner</h2></div>
+  <div class="resource-grid">
+    <article class="resource-card" id="paper">
+      <div class="resource-heading"><span class="resource-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span><h3>Paper</h3></div>
+      <p>Method, experiments and ablations.</p>
+      <button class="resource-action" type="button" disabled aria-label="arXiv coming soon">arXiv</button>
+      <span class="release-status">arXiv coming soon</span>
+    </article>
+    <article class="resource-card">
+      <div class="resource-heading"><span class="resource-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></span><h3>Code</h3></div>
+      <p>ActRefiner implementation and ActBench.</p>
+      <a class="resource-action" href="https://github.com/MarkusJu233/ActRefiner" target="_blank" rel="noopener"><span>View on GitHub</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a>
+    </article>
+    <article class="resource-card" id="model-data">
+      <div class="resource-heading"><span class="resource-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><h3>Model &amp; Data</h3></div>
+      <p>Representative data and evaluation tools.</p>
+      <button class="resource-action" type="button" disabled aria-label="ModelScope coming soon">ModelScope</button>
+      <span class="release-status">Coming soon on ModelScope</span>
+    </article>
+  </div>
+</div></section>
+<section class="wrap section bibtex-section" id="bibtex"><div class="citation-heading"><h2>BibTeX</h2><button class="button secondary" id="copy-citation">Copy BibTeX</button></div><pre id="citation-text">@unpublished{actrefiner,
+  title = {ActRefiner: Spatially Grounded Action Conditioning
+           for Precise Action Following in World Models},
+  author = {Ju, Changhao and Hong, Donghai and Bian, Yangbo and Yang, Yaodong
+            and Dai, Juntao and Ji, Jiaming and Chen, Boyuan},
+  note = {Research manuscript}
+}</pre><span id="copy-status" class="sr-only" role="status"></span></section>
+</main>
+<footer class="wrap"><a class="brand" href="#">ActRefiner<span class="brand-dot">.</span></a><p>Precise actions. Faithful futures.</p><a href="#overview"><span>Back to top</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></a></footer>
+<dialog id="figure-dialog" aria-label="Expanded research figure"><form method="dialog"><button class="dialog-close" aria-label="Close expanded figure"><span>Close</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form><img id="dialog-image" alt=""></dialog>
+</body></html>

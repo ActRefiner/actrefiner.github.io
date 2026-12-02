@@ -1,0 +1,143 @@
+{
+  "widowx": {
+    "name": "WidowX",
+    "src": "assets/reels/widowx-reel.mp4",
+    "poster": "assets/reels/widowx-poster.jpg",
+    "duration": 19.5,
+    "sourceFps": 4,
+    "displayFps": 4,
+    "speed": 1,
+    "chapters": [
+      {
+        "start": 0.0,
+        "end": 3.25,
+        "label": "Diverse action 1",
+        "source": "code/ActBench/data/representative_subset/widowx/multi/cases/dir_000/sim_640x480.mp4"
+      },
+      {
+        "start": 3.25,
+        "end": 6.5,
+        "label": "Diverse action 2",
+        "source": "code/ActBench/data/representative_subset/widowx/multi/cases/dir_033/sim_640x480.mp4"
+      },
+      {
+        "start": 6.5,
+        "end": 9.75,
+        "label": "Diverse action 3",
+        "source": "code/ActBench/data/representative_subset/widowx/multi/cases/dir_066/sim_640x480.mp4"
+      },
+      {
+        "start": 9.75,
+        "end": 13.0,
+        "label": "Diverse action 4",
+        "source": "code/ActBench/data/representative_subset/widowx/multi/cases/dir_099/sim_640x480.mp4"
+      },
+      {
+        "start": 13.0,
+        "end": 16.25,
+        "label": "X-axis perturbation \u00b7 negative",
+        "source": "code/ActBench/data/representative_subset/widowx/axis_sweep/b0_up_014/cases/dx_kn20/sim_640x480.mp4"
+      },
+      {
+        "start": 16.25,
+        "end": 19.5,
+        "label": "X-axis perturbation \u00b7 positive",
+        "source": "code/ActBench/data/representative_subset/widowx/axis_sweep/b0_up_014/cases/dx_kp20/sim_640x480.mp4"
+      }
+    ]
+  },
+  "agibot": {
+    "name": "AgiBot",
+    "src": "assets/reels/agibot-reel.mp4",
+    "poster": "assets/reels/agibot-poster.jpg",
+    "duration": 19.5,
+    "sourceFps": 20,
+    "displayFps": 4,
+    "speed": 0.2,
+    "chapters": [
+      {
+        "start": 0.0,
+        "end": 3.25,
+        "label": "Diverse action 1",
+        "source": "code/ActBench/data/representative_subset/agibot/multi/cases/dir_000/sim_640x480.mp4"
+      },
+      {
+        "start": 3.25,
+        "end": 6.5,
+        "label": "Diverse action 2",
+        "source": "code/ActBench/data/representative_subset/agibot/multi/cases/dir_033/sim_640x480.mp4"
+      },
+      {
+        "start": 6.5,
+        "end": 9.75,
+        "label": "Diverse action 3",
+        "source": "code/ActBench/data/representative_subset/agibot/multi/cases/dir_066/sim_640x480.mp4"
+      },
+      {
+        "start": 9.75,
+        "end": 13.0,
+        "label": "Diverse action 4",
+        "source": "code/ActBench/data/representative_subset/agibot/multi/cases/dir_099/sim_640x480.mp4"
+      },
+      {
+        "start": 13.0,
+        "end": 16.25,
+        "label": "X-axis perturbation \u00b7 negative",
+        "source": "code/ActBench/data/representative_subset/agibot/axis_sweep/b0_pick_ep773090/cases/dx_kn20/sim_640x480.mp4"
+      },
+      {
+        "start": 16.25,
+        "end": 19.5,
+        "label": "X-axis perturbation \u00b7 positive",
+        "source": "code/ActBench/data/representative_subset/agibot/axis_sweep/b0_pick_ep773090/cases/dx_kp20/sim_640x480.mp4"
+      }
+    ]
+  },
+  "gr1": {
+    "name": "GR1",
+    "src": "assets/reels/gr1-reel.mp4",
+    "poster": "assets/reels/gr1-poster.jpg",
+    "duration": 19.5,
+    "sourceFps": 20,
+    "displayFps": 4,
+    "speed": 0.2,
+    "chapters": [
+      {
+        "start": 0.0,
+        "end": 3.25,
+        "label": "Diverse action 1",
+        "source": "code/ActBench/data/representative_subset/gr1/multi/cases/dir_000/sim_640x480.mp4"
+      },
+      {
+        "start": 3.25,
+        "end": 6.5,
+        "label": "Diverse action 2",
+        "source": "code/ActBench/data/representative_subset/gr1/multi/cases/dir_033/sim_640x480.mp4"
+      },
+      {
+        "start": 6.5,
+        "end": 9.75,
+        "label": "Diverse action 3",
+        "source": "code/ActBench/data/representative_subset/gr1/multi/cases/dir_066/sim_640x480.mp4"
+      },
+      {
+        "start": 9.75,
+        "end": 13.0,
+        "label": "Diverse action 4",
+        "source": "code/ActBench/data/representative_subset/gr1/multi/cases/dir_099/sim_640x480.mp4"
+      },
+      {
+        "start": 13.0,
+        "end": 16.25,
+        "label": "X-axis perturbation \u00b7 negative",
+        "source": "code/ActBench/data/representative_subset/gr1/axis_sweep/b0_pick_cup_ep045/cases/dx_kn20/sim_640x480.mp4"
+      },
+      {
+        "start": 16.25,
+        "end": 19.5,
+        "label": "X-axis perturbation \u00b7 positive",
+        "source": "code/ActBench/data/representative_subset/gr1/axis_sweep/b0_pick_cup_ep045/cases/dx_kp20/sim_640x480.mp4"
+      }
+    ]
+  }
+}
