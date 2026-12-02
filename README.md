@@ -1,6 +1,6 @@
 # ActRefiner project page
 
-[Visit the project page](https://markusju233.github.io/ActRefiner-project/)
+[Visit the project page](https://actrefiner.github.io/)
 
 Static website for **ActRefiner: Spatially Grounded Action Conditioning for Precise Action Following in World Models**.
 
