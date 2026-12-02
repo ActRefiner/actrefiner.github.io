@@ -177,6 +177,8 @@ select { max-width: 100%; background: #fff; border: 1px solid #dcdad2; border-ra
 .resource-icon { width: 38px; height: 38px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 10px; background: #f8f0eb; color: #9b4627; }
 .resource-icon .icon { width: 21px; height: 21px; }
 .resource-card p { color: var(--muted); font-size: 14px; line-height: 1.7; min-height: 48px; margin: 18px 0 22px; }
+.resource-actions { display: grid; gap: 10px; max-width: 100%; }
+.resource-actions .resource-action { justify-content: space-between; }
 .resource-action { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; max-width: 100%; padding: 10px 14px; border: 1px solid #ded3c8; border-radius: 8px; background: #fff; color: #8b3f24; font-size: 13px; font-weight: 500; line-height: 1.5; transition: background .18s, border-color .18s; }
 .resource-action .icon { width: 15px; height: 15px; }
 .resource-action:not(:disabled):hover { background: #fbf2eb; border-color: #c9a88f; }
