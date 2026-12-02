@@ -70,14 +70,15 @@ nav a:hover, nav a.active { color: var(--accent); }
 .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 44px; padding: 9px 23px; border: 1px solid #e5d0cd; border-radius: 999px; font-size: 15px; line-height: 1.5; color: #7c201d; background: #f9eae9; transition: background .18s, transform .18s; }
 .button:hover { background: #f3dbd8; transform: translateY(-1px); }
 .hero-actions .button { min-width: 134px; }
-.overview-figure { margin: 42px auto 0; max-width: 1020px; }
+.overview-figure { margin: 42px auto 0; max-width: 900px; }
+.method-figure { margin: 0 auto 36px; max-width: 1100px; }
 .figure-button { width: 100%; position: relative; display: block; background: #fff; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; cursor: zoom-in; }
 .figure-button img { width: 100%; height: auto; }
-.overview-figure .figure-button { padding: 14px; }
+.overview-figure .figure-button, .method-figure .figure-button { padding: 14px; }
 .enlarge { display: inline-flex; align-items: center; gap: 6px; position: absolute; bottom: 12px; right: 12px; border: 1px solid #e7e5dd; border-radius: 100px; padding: 4px 11px; background: rgba(255,255,255,.94); color: #55554d; font-size: 12px; opacity: 0; transition: opacity .18s; }
 .enlarge .icon { width: 14px; height: 14px; }
 .figure-button:hover .enlarge, .figure-button:focus-visible .enlarge { opacity: 1; }
-.overview-figure figcaption { max-width: 930px; margin-inline: auto; text-align: center; }
+.overview-figure figcaption, .method-figure figcaption { max-width: 930px; margin-inline: auto; text-align: center; }
 figcaption strong { font-weight: 600; color: #3d3d36; }
 .abstract-section { padding-top: 48px; padding-bottom: 0; }
 .abstract-section h2 { text-align: center; margin-bottom: 26px; }
@@ -240,8 +241,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .hero-actions .button { font-size: 14px; padding: 9px 18px; min-width: 143px; }
   .hero-actions .icon { width: 16px; height: 16px; }
   .overview-figure { margin-top: 30px; }
-  .overview-figure .figure-button { padding: 5px; border-radius: 8px; }
-  .overview-figure figcaption { text-align: left; }
+  .overview-figure .figure-button, .method-figure .figure-button { padding: 5px; border-radius: 8px; }
+  .overview-figure figcaption, .method-figure figcaption { text-align: left; }
   .enlarge { font-size: 11px; bottom: 7px; right: 7px; padding: 2px 7px; }
   .abstract-section { padding-top: 30px; padding-bottom: 0; }
   .abstract-copy p { font-size: 16px; line-height: 1.8; }
