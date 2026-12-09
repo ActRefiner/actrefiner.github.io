@@ -17,4 +17,4 @@ Run `python3 -m http.server 4173` in this directory and open `http://localhost:4
 
 GitHub Pages serves the root of the `main` branch. `.nojekyll` keeps the static assets unchanged. Push updates to `main` to publish them.
 
-Code links to [MarkusJu233/ActRefiner](https://github.com/MarkusJu233/ActRefiner). Model & Data links to the [ActRefiner model](https://www.modelscope.ai/models/MarkusJu/ActRefiner) and [ActBench dataset](https://www.modelscope.ai/datasets/MarkusJu/ActBench) on ModelScope. arXiv remains Coming soon until its project URL is available. The page contains no direct document or archive downloads.
+Code links to [MarkusJu233/ActRefiner](https://github.com/MarkusJu233/ActRefiner). Model & Data links to the [ActRefiner model](https://www.modelscope.ai/models/MarkusJu/ActRefiner) and [ActBench dataset](https://www.modelscope.ai/datasets/MarkusJu/ActBench) on ModelScope. Paper links to [arXiv:2612.13170](https://arxiv.org/abs/2612.13170), and the page includes its arXiv BibTeX citation. The page contains no direct document or archive downloads.
