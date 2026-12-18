@@ -13,6 +13,12 @@ Static website for **ActRefiner: Spatially Grounded Action Conditioning for Prec
 
 Run `python3 -m http.server 4173` in this directory and open `http://localhost:4173`.
 
+## Visitor statistics
+
+`analytics.js` loads Google Analytics 4 only on `https://actrefiner.github.io` and only after a visitor chooses **Allow**. The **Privacy** button in the footer lets visitors change their choice. Local previews and forks do not contribute to the reports. Use the public web stream measurement ID in `index.html` (`data-measurement-id`). An empty ID disables the integration.
+
+Use **Total users** for distinct measured visitors and **Views** for page views. The Events report groups clicks by destination. `code_click` and `paper_click` include repeated links to the same resource. `model_data_click` opens the resources section, while `model_click` and `dataset_click` open ModelScope. `bibtex_click` opens the citation and `copy_bibtex_click` counts presses of its copy button.
+
 ## Publication
 
 GitHub Pages serves the root of the `main` branch. `.nojekyll` keeps the static assets unchanged. Push updates to `main` to publish them.

@@ -8,11 +8,12 @@
 <meta name="theme-color" content="#ffffff"><meta property="og:title" content="ActRefiner — Precise Action Following in World Models"><meta property="og:description" content="Spatially grounded action conditioning for precise action following in world models."><meta property="og:type" content="website">
 <link rel="canonical" href="https://actrefiner.github.io/">
 <meta property="og:url" content="https://actrefiner.github.io/"><meta property="og:image" content="https://actrefiner.github.io/assets/cases/outcome_correction/openvla_cosmos25_case_a.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=20261202-figures"><script src="app.js?v=20261202f" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=20261218-privacy"><script src="app.js?v=20261202f" defer></script>
+<script src="analytics.js?v=20261218" defer data-measurement-id="G-9FKFBJ14GW"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="header"><div class="nav-wrap"><a class="brand" href="#" aria-label="ActRefiner home">ActRefiner<span class="brand-dot">.</span></a><nav aria-label="Main navigation"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#comparisons">Demos</a><a href="#actbench">ActBench</a><a href="#results">Results</a></nav><a class="nav-paper" href="https://arxiv.org/abs/2612.13170" target="_blank" rel="noopener" title="Read ActRefiner on arXiv">arXiv</a></div></header>
+<header class="header"><div class="nav-wrap"><a class="brand" href="#" aria-label="ActRefiner home">ActRefiner<span class="brand-dot">.</span></a><nav aria-label="Main navigation"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#comparisons">Demos</a><a href="#actbench">ActBench</a><a href="#results">Results</a></nav><a class="nav-paper" data-event="paper_click" href="https://arxiv.org/abs/2612.13170" target="_blank" rel="noopener" title="Read ActRefiner on arXiv">arXiv</a></div></header>
 
 <main id="main">
 <section class="hero wrap" id="overview"><div class="hero-copy"><h1><span class="project-name">ActRefiner:</span> Spatially Grounded Action Conditioning for Precise Action Following in World Models</h1><div class="authors" aria-label="Authors">
@@ -20,7 +21,7 @@
   <p class="author-row"><span class="author-name">Yaodong Yang<sup>2</sup></span><span class="author-name">Juntao Dai<sup>2,3</sup></span><span class="author-name">Jiaming Ji<sup>2,3</sup></span><span class="author-name">Boyuan Chen<sup>2,3,†</sup></span></p>
 </div>
 <div class="affiliations" aria-label="Affiliations"><p><sup>1</sup>Beihang University</p><p><sup>2</sup>Institute for Artificial Intelligence, Peking University</p><p><sup>3</sup>Physis AI</p></div>
-<p class="author-notes"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Corresponding author: <a href="mailto:boyuan@physis-ai.com">boyuan@physis-ai.com</a></span></p><div class="hero-actions" aria-label="Research resources"><a class="button primary" id="code-link" href="https://github.com/MarkusJu233/ActRefiner" target="_blank" rel="noopener" title="View ActRefiner on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg><span>Code</span></a><a class="button secondary" id="arxiv-link" href="https://arxiv.org/abs/2612.13170" target="_blank" rel="noopener" title="Read ActRefiner on arXiv"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>arXiv</span></a><a class="button secondary" id="model-data-link" href="#model-data"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Model &amp; Data</span></a><a class="button secondary" href="#bibtex"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H7a2 2 0 0 0-2 2v4c0 2-2 3-3 3 1 0 3 1 3 3v4a2 2 0 0 0 2 2h2m6-18h2a2 2 0 0 1 2 2v4c0 2 2 3 3 3-1 0-3 1-3 3v4a2 2 0 0 1-2 2h-2"/></svg><span>BibTeX</span></a></div></div><figure class="overview-figure" id="teaser">
+<p class="author-notes"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Corresponding author: <a href="mailto:boyuan@physis-ai.com">boyuan@physis-ai.com</a></span></p><div class="hero-actions" aria-label="Research resources"><a class="button primary" id="code-link" data-event="code_click" href="https://github.com/MarkusJu233/ActRefiner" target="_blank" rel="noopener" title="View ActRefiner on GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg><span>Code</span></a><a class="button secondary" id="arxiv-link" data-event="paper_click" href="https://arxiv.org/abs/2612.13170" target="_blank" rel="noopener" title="Read ActRefiner on arXiv"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>arXiv</span></a><a class="button secondary" id="model-data-link" data-event="model_data_click" href="#model-data"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Model &amp; Data</span></a><a class="button secondary" data-event="bibtex_click" href="#bibtex"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H7a2 2 0 0 0-2 2v4c0 2-2 3-3 3 1 0 3 1 3 3v4a2 2 0 0 0 2 2h2m6-18h2a2 2 0 0 1 2 2v4c0 2 2 3 3 3-1 0-3 1-3 3v4a2 2 0 0 1-2 2h-2"/></svg><span>BibTeX</span></a></div></div><figure class="overview-figure" id="teaser">
   <button class="figure-button zoomable" data-image="assets/teaser.png?v=20261202-cropped" data-alt="ActRefiner teaser: spatial action weighting, trajectory correction and result correction." aria-label="Enlarge ActRefiner teaser">
     <img src="assets/teaser.png?v=20261202-cropped" width="2400" height="2145" fetchpriority="high" alt="ActRefiner refines a world model's spatial action conditioning. Qualitative comparisons show closer agreement with the ground-truth trajectory and preservation of a failed outcome that the baseline incorrectly predicts as successful.">
     <span class="enlarge"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Full size</span></span>
@@ -139,25 +140,25 @@
     <article class="resource-card" id="paper">
       <div class="resource-heading"><span class="resource-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span><h3>Paper</h3></div>
       <p>Method, experiments and ablations.</p>
-      <a class="resource-action" href="https://arxiv.org/abs/2612.13170" target="_blank" rel="noopener"><span>Read on arXiv</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a>
+      <a class="resource-action" data-event="paper_click" href="https://arxiv.org/abs/2612.13170" target="_blank" rel="noopener"><span>Read on arXiv</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a>
       <span class="release-status">arXiv:2612.13170</span>
     </article>
     <article class="resource-card">
       <div class="resource-heading"><span class="resource-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></span><h3>Code</h3></div>
       <p>ActRefiner implementation and ActBench.</p>
-      <a class="resource-action" href="https://github.com/MarkusJu233/ActRefiner" target="_blank" rel="noopener"><span>View on GitHub</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a>
+      <a class="resource-action" data-event="code_click" href="https://github.com/MarkusJu233/ActRefiner" target="_blank" rel="noopener"><span>View on GitHub</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a>
     </article>
     <article class="resource-card" id="model-data">
       <div class="resource-heading"><span class="resource-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><h3>Model &amp; Data</h3></div>
       <p>Explore ActRefiner and ActBench on ModelScope.</p>
       <div class="resource-actions">
-        <a class="resource-action" href="https://www.modelscope.ai/models/MarkusJu/ActRefiner" target="_blank" rel="noopener" aria-label="ActRefiner model on ModelScope"><span>ActRefiner Model</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a>
-        <a class="resource-action" href="https://www.modelscope.ai/datasets/MarkusJu/ActBench" target="_blank" rel="noopener" aria-label="ActBench dataset on ModelScope"><span>ActBench Dataset</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a>
+        <a class="resource-action" data-event="model_click" href="https://www.modelscope.ai/models/MarkusJu/ActRefiner" target="_blank" rel="noopener" aria-label="ActRefiner model on ModelScope"><span>ActRefiner Model</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a>
+        <a class="resource-action" data-event="dataset_click" href="https://www.modelscope.ai/datasets/MarkusJu/ActBench" target="_blank" rel="noopener" aria-label="ActBench dataset on ModelScope"><span>ActBench Dataset</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a>
       </div>
     </article>
   </div>
 </div></section>
-<section class="wrap section bibtex-section" id="bibtex"><div class="citation-heading"><h2>BibTeX</h2><button class="button secondary" id="copy-citation">Copy BibTeX</button></div><pre id="citation-text">@misc{ju2026actrefinerspatiallygroundedaction,
+<section class="wrap section bibtex-section" id="bibtex"><div class="citation-heading"><h2>BibTeX</h2><button class="button secondary" id="copy-citation" data-event="copy_bibtex_click">Copy BibTeX</button></div><pre id="citation-text">@misc{ju2026actrefinerspatiallygroundedaction,
       title={ActRefiner: Spatially Grounded Action Conditioning for Precise Action Following in World Models},
       author={Changhao Ju and Donghai Hong and Yangbo Bian and Yaodong Yang and Juntao Dai and Jiaming Ji and Boyuan Chen},
       year={2026},
@@ -167,6 +168,28 @@
       url={https://arxiv.org/abs/2612.13170},
 }</pre><span id="copy-status" class="sr-only" role="status"></span></section>
 </main>
-<footer class="wrap"><a class="brand" href="#">ActRefiner<span class="brand-dot">.</span></a><p>Precise actions. Faithful futures.</p><a href="#overview"><span>Back to top</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></a></footer>
+<footer class="wrap"><a class="brand" href="#">ActRefiner<span class="brand-dot">.</span></a><p>Precise actions. Faithful futures.</p><button class="privacy-link" id="privacy-settings" aria-haspopup="dialog" hidden>Privacy</button><a href="#overview"><span>Back to top</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></a></footer>
+<aside id="analytics-notice" aria-label="Analytics cookies" hidden>
+  <div class="wrap privacy-row">
+    <p>May we use Google Analytics cookies to count visits and resource clicks?</p>
+    <div class="privacy-actions">
+      <button class="privacy-link" id="privacy-details" aria-haspopup="dialog">Privacy</button>
+      <button class="button" data-choice="denied">Decline</button>
+      <button class="button" data-choice="granted">Allow</button>
+    </div>
+  </div>
+</aside>
+<dialog id="privacy-dialog" aria-labelledby="privacy-title">
+  <form method="dialog"><button class="dialog-close">Close</button></form>
+  <h2 id="privacy-title">Privacy</h2>
+  <p>If you allow analytics, Google Analytics uses cookies to count visits and see which research resources people open. Google processes browser and device information, approximate location, referral source and activity on this page.</p>
+  <p>We keep your choice in this browser. You can change it anytime under Privacy in the footer. Declining leaves the entire site available.</p>
+  <p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses this data</a></p>
+  <p id="privacy-state"></p>
+  <div class="privacy-actions">
+    <button class="button" data-choice="denied">Decline</button>
+    <button class="button" data-choice="granted">Allow</button>
+  </div>
+</dialog>
 <dialog id="figure-dialog" aria-label="Expanded research figure"><form method="dialog"><button class="dialog-close" aria-label="Close expanded figure"><span>Close</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form><img id="dialog-image" alt=""></dialog>
 </body></html>
